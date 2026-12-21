@@ -259,7 +259,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Active C++ User</p>
-              <p id="sidebarUserName" class="text-sm font-heading font-bold text-white truncate">Fasih Ashraf</p>
+              <p id="sidebarUserName" class="text-sm font-heading font-bold text-white truncate">Guest User</p>
             </div>
             <button id="btnOpenUserSwitcher" type="button" class="btn-glass-secondary px-2.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 shrink-0" title="Switch or Register User">
               <i data-lucide="users" class="w-3.5 h-3.5 text-cyan-400"></i>
@@ -353,7 +353,7 @@
             </div>
             <div>
               <div class="flex items-center gap-2.5">
-                <h1 id="headerGreeting" class="text-lg sm:text-xl font-heading font-bold text-white">Welcome back, Fasih Ashraf</h1>
+                <h1 id="headerGreeting" class="text-lg sm:text-xl font-heading font-bold text-white">Welcome back, Guest User</h1>
                 <span id="headerBmiPill" class="hidden sm:inline-flex items-center gap-1 text-xs font-mono px-2.5 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/30">
                   BMI 22.9 • Normal
                 </span>
@@ -389,7 +389,7 @@
                 FA
               </div>
               <div class="hidden sm:block text-left">
-                <p id="headerUserShort" class="text-xs font-semibold text-white leading-tight">Fasih Ashraf</p>
+                <p id="headerUserShort" class="text-xs font-semibold text-white leading-tight">Guest User</p>
                 <p id="headerUserMeta" class="text-[10px] text-slate-400 font-mono">72 kg • 177 cm</p>
               </div>
             </button>
@@ -1248,7 +1248,7 @@
                     FA
                   </div>
                   <div>
-                    <h3 id="profileDisplayName" class="text-xl font-heading font-bold text-white">Fasih Ashraf</h3>
+                    <h3 id="profileDisplayName" class="text-xl font-heading font-bold text-white">Guest User</h3>
                     <p id="profileDisplaySummary" class="text-xs text-slate-400 font-mono mt-0.5">Age 24 • 72 kg • 177 cm • BMI 23.0 (Normal range)</p>
                   </div>
                 </div>
@@ -1666,7 +1666,7 @@
       <div id="htmlReportPreviewBox" class="flex-1 overflow-y-auto rounded-2xl bg-white text-slate-900 p-6"></div>
 
       <div class="flex items-center justify-between pt-3 border-t border-white/10">
-        <span id="htmlReportFilenameLabel" class="text-xs font-mono text-slate-400">report_Fasih_Ashraf.html</span>
+        <span id="htmlReportFilenameLabel" class="text-xs font-mono text-slate-400">report_Guest_User.html</span>
         <div class="flex items-center gap-2.5">
           <button id="btnDownloadClassicCppHtml" type="button" class="btn-glass-secondary px-4 py-2 rounded-xl text-xs font-semibold">
             Download Exact C++ HTML
@@ -1711,7 +1711,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'FORMA_CPP_FITNESS_STATE_V1';
+      const STORAGE_KEY = 'FORMA_CPP_FITNESS_STATE_V2';
       const DEFAULT_REF_DATE = '2026-11-15';
 
       // -------------------------------------------------------------------
@@ -1800,8 +1800,9 @@
       // Initial Demonstration Seed Data (Clearly separated from clean user data)
       // -------------------------------------------------------------------
       function createDemoSeedState() {
+        // A fresh browser gets a neutral guest profile, never another person's identity or records.
         return {
-          isDemoData: true,
+          isDemoData: false,
           activeSection: 'overview',
           workoutViewMode: 'cards',
           overviewChartMode: 'calories',
@@ -1809,195 +1810,13 @@
           currentUserIndex: 0,
           users: [
             {
-              name: 'Fasih Ashraf',
-              age: 24,
-              weight: 72.0,
-              height: 177.0,
-              goal: {
-                workoutsPerWeek: 5,
-                dailyCalories: 2400
-              },
-              workouts: [
-                {
-                  id: 'w_101',
-                  type: 'Cardio',
-                  name: 'Canal Bank Tempo Run',
-                  date: '2026-11-09',
-                  duration: 35,
-                  calories: 280,
-                  distance: 6.2,
-                  sets: 0,
-                  reps: 0,
-                  weightLifted: 0,
-                  notes: 'Steady aerobic pace along the canal track'
-                },
-                {
-                  id: 'w_102',
-                  type: 'Strength',
-                  name: 'Upper Body Compound Hypertrophy',
-                  date: '2026-11-10',
-                  duration: 50,
-                  calories: 250,
-                  distance: 0,
-                  sets: 5,
-                  reps: 8,
-                  weightLifted: 75.0,
-                  notes: 'Barbell bench press & weighted pull-ups'
-                },
-                {
-                  id: 'w_103',
-                  type: 'Cardio',
-                  name: 'HIIT Rowing Ergometer Intervals',
-                  date: '2026-11-12',
-                  duration: 28,
-                  calories: 224,
-                  distance: 5.5,
-                  sets: 0,
-                  reps: 0,
-                  weightLifted: 0,
-                  notes: '500m split intervals at 1:48 pace'
-                },
-                {
-                  id: 'w_104',
-                  type: 'Strength',
-                  name: 'Posterior Chain & Barbell Squat',
-                  date: '2026-11-13',
-                  duration: 55,
-                  calories: 275,
-                  distance: 0,
-                  sets: 4,
-                  reps: 6,
-                  weightLifted: 110.0,
-                  notes: 'Deep squat progression + Romanian deadlifts'
-                },
-                {
-                  id: 'w_105',
-                  type: 'Cardio',
-                  name: 'Sunday Evening Recovery Run',
-                  date: '2026-11-15',
-                  duration: 40,
-                  calories: 320,
-                  distance: 7.0,
-                  sets: 0,
-                  reps: 0,
-                  weightLifted: 0,
-                  notes: 'Zone 2 heart rate nasal breathing session'
-                }
-              ],
-              meals: [
-                {
-                  id: 'm_201',
-                  name: 'Steel-Cut Oats, Whey & Blueberries',
-                  type: 'Breakfast',
-                  date: '2026-11-13',
-                  calories: 520,
-                  notes: 'Post-morning mobility fuel'
-                },
-                {
-                  id: 'm_202',
-                  name: 'Chargrilled Chicken Tikka & Brown Rice',
-                  type: 'Lunch',
-                  date: '2026-11-13',
-                  calories: 740,
-                  notes: 'High protein recovery lunch'
-                },
-                {
-                  id: 'm_203',
-                  name: 'Baked Salmon & Steamed Asparagus',
-                  type: 'Dinner',
-                  date: '2026-11-14',
-                  calories: 680,
-                  notes: 'Omega-3 rich evening meal'
-                },
-                {
-                  id: 'm_204',
-                  name: 'Pasture Eggs, Avocado & Sourdough Toast',
-                  type: 'Breakfast',
-                  date: '2026-11-15',
-                  calories: 540,
-                  notes: 'Rich morning breakfast'
-                },
-                {
-                  id: 'm_205',
-                  name: 'Grilled Beef Sirloin Bowl & Quinoa',
-                  type: 'Lunch',
-                  date: '2026-11-15',
-                  calories: 760,
-                  notes: 'Balanced midday meal'
-                },
-                {
-                  id: 'm_206',
-                  name: 'Greek Yogurt, Walnuts & Raw Honey',
-                  type: 'Snack',
-                  date: '2026-11-15',
-                  calories: 290,
-                  notes: 'Pre-run afternoon energy snack'
-                },
-                {
-                  id: 'm_207',
-                  name: 'Herb Roasted Chicken Breast & Sweet Potato',
-                  type: 'Dinner',
-                  date: '2026-11-15',
-                  calories: 610,
-                  notes: 'Clean evening recovery dinner'
-                }
-              ]
-            },
-            {
-              name: 'Zainab Tariq',
-              age: 22,
-              weight: 58.0,
-              height: 165.0,
-              goal: {
-                workoutsPerWeek: 4,
-                dailyCalories: 1950
-              },
-              workouts: [
-                {
-                  id: 'w_301',
-                  type: 'Cardio',
-                  name: 'Morning Cycling Sprint',
-                  date: '2026-11-14',
-                  duration: 30,
-                  calories: 240,
-                  distance: 11.5,
-                  sets: 0,
-                  reps: 0,
-                  weightLifted: 0,
-                  notes: 'Outdoor cadence work'
-                },
-                {
-                  id: 'w_302',
-                  type: 'Strength',
-                  name: 'Full Body Kettlebell Conditioning',
-                  date: '2026-11-15',
-                  duration: 45,
-                  calories: 225,
-                  distance: 0,
-                  sets: 4,
-                  reps: 12,
-                  weightLifted: 24.0,
-                  notes: 'Swings and goblet squats'
-                }
-              ],
-              meals: [
-                {
-                  id: 'm_401',
-                  name: 'Matcha Chia Pudding & Almonds',
-                  type: 'Breakfast',
-                  date: '2026-11-15',
-                  calories: 410,
-                  notes: 'Light breakfast'
-                },
-                {
-                  id: 'm_402',
-                  name: 'Mediterranean Chickpea & Tuna Salad',
-                  type: 'Lunch',
-                  date: '2026-11-15',
-                  calories: 590,
-                  notes: 'Fresh olive oil dressing'
-                }
-              ]
+              name: 'Guest User',
+              age: 18,
+              weight: 70.0,
+              height: 170.0,
+              goal: { workoutsPerWeek: 4, dailyCalories: 2200 },
+              workouts: [],
+              meals: []
             }
           ]
         };
@@ -3451,12 +3270,12 @@
         document.getElementById('btnResetDemoData').addEventListener('click', () => {
           openConfirmDialog(
             'Restore Demonstration Dataset?',
-            'This will reload the pre-populated demonstration workouts and meals for Fasih Ashraf and Zainab Tariq.',
+            'This will reset the application to a clean guest profile with no personal workout or meal records.',
             () => {
               appState = createDemoSeedState();
               saveStateToStorage();
               renderAll();
-              showToast('Demonstration dataset restored.', 'info');
+              showToast('Clean guest profile restored.', 'info');
             }
           );
         });
